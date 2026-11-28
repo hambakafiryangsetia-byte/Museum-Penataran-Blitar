@@ -1,0 +1,1076 @@
+/* =====================================================
+   style.css - Gabungan CSS Museum Penataran
+   Gaya per halaman memakai class pada <body>:
+   page-index | page-tentang | page-koleksi | page-auth
+   ===================================================== */
+
+/* ---------- Reset & Dasar ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.page-index {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+body.page-koleksi {
+  color: #1a1a1a;
+}
+
+body.page-auth {
+  background-color: #f8fafc;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2b3948;
+  padding: 12px 30px;
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #ffffff;
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-item {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 8px 18px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-item.active {
+  background-color: #e67e22;
+  font-weight: 500;
+}
+
+.nav-item:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-icons .icon {
+  color: #ffffff;
+  font-size: 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.nav-icons .icon:hover {
+  opacity: 0.8;
+}
+
+/* Nama pengguna yang sedang login (pojok kanan atas) */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: bold;
+  max-width: 220px;
+}
+
+.user-info i {
+  color: #e67e22;
+  font-size: 1.2rem;
+}
+
+.user-info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-logout {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 5px;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.btn-logout:hover {
+  background-color: #e67e22;
+  border-color: #e67e22;
+}
+
+/* Penanda akun admin di navbar (tidak tampil untuk user biasa) */
+.badge-admin {
+  background-color: #e67e22;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.link-reset {
+  color: #d35400;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.link-reset:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Dropdown Pencarian ---------- */
+.search-dropdown {
+  position: relative;
+}
+
+.search-dropdown summary {
+  list-style: none;
+}
+
+.search-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.search-box {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  display: flex;
+  background-color: #ffffff;
+  padding: 6px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  min-width: 250px;
+  z-index: 100;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 8px 10px;
+  width: 100%;
+  font-size: 0.88rem;
+  color: #333333;
+}
+
+.search-box button {
+  background-color: #263238;
+  color: #ffffff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background-color: #e67e22;
+}
+
+/* ---------- Beranda ---------- */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 88vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url(picture/Halaman_utama.jpg) no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  color: #e0e0e0;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: #e67e22;
+  color: #ffffff;
+  padding: 10px 24px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #d35400;
+}
+
+/* ---------- Tentang Kami ---------- */
+.about-section {
+  flex: 1;
+  padding: 40px 20px 60px;
+  background-color: #ffffff;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.main-title {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #2c3e50;
+  font-weight: bold;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+.about-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.about-image {
+  flex: 0 0 420px;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h2 {
+  font-size: 1.35rem;
+  color: #d35400;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.about-text p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #555555;
+  margin-bottom: 25px;
+}
+
+/* ---------- Container Umum ---------- */
+.container {
+  width: 100%;
+  max-width: 1150px;
+  margin: 40px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+body.page-auth .container {
+  max-width: 550px;
+}
+
+/* ---------- Koleksi ---------- */
+.page-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 35px;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  border: 1px solid #e2e8f0;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(38, 50, 56, 0.85);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body h3 {
+  font-size: 1.15rem;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.card-body .era {
+  font-size: 0.82rem;
+  color: #d35400;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.card-body .desc {
+  font-size: 0.88rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.btn-detail {
+  background-color: #263238;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  width: 100%;
+  margin-top: auto;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  transition: background-color 0.2s;
+}
+
+.btn-detail:hover {
+  background-color: #e67e22;
+}
+
+/* Modal murni CSS (:target) */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  padding: 20px;
+}
+
+.modal:target {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #64748b;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.close-btn:hover {
+  color: #e67e22;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.modal-content h2 {
+  font-size: 1.3rem;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.modal-era {
+  font-size: 0.85rem;
+  color: #d35400;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.modal-desc {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* ---------- Login & Daftar ---------- */
+.auth-card {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+}
+
+.auth-title {
+  color: #2c3e50;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.auth-subtitle {
+  color: #64748b;
+  font-size: 0.88rem;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Pesan sukses / galat */
+.alert {
+  padding: 11px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+}
+
+.alert-error {
+  background-color: #fdecea;
+  color: #b3261e;
+  border-color: #f5c6c2;
+}
+
+.alert-sukses {
+  background-color: #e8f8ee;
+  color: #1e7e46;
+  border-color: #bfe6cf;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.auth-card label {
+  display: block;
+  font-weight: bold;
+  font-size: 0.88rem;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="password"],
+.auth-card select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.auth-card input:focus:invalid,
+.auth-card select:focus:invalid {
+  border: 2px solid #e74c3c !important;
+}
+
+.auth-card input:focus:valid,
+.auth-card select:focus:valid {
+  border: 2px solid #2ecc71 !important;
+}
+
+.radio-group,
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.auth-card .radio-label,
+.auth-card .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  font-size: 0.88rem;
+  color: #475569;
+  cursor: pointer;
+}
+
+.auth-card input[type="radio"],
+.auth-card input[type="checkbox"] {
+  accent-color: #e67e22;
+  width: 15px;
+  height: 15px;
+}
+
+.btn-submit {
+  width: 100%;
+  background-color: #263238;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #e67e22;
+}
+
+.auth-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #64748b;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 18px;
+}
+
+.auth-footer a {
+  color: #e67e22;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   Fitur admin
+   Semua elemen di bagian ini hanya dicetak oleh PHP jika
+   yang login adalah admin (lihat adalah_admin()).
+   ===================================================== */
+body.page-admin {
+  background-color: #f8fafc;
+  color: #1a1a1a;
+}
+
+body.page-admin .container {
+  max-width: 1000px;
+}
+
+body.page-admin .container.container-form {
+  max-width: 780px;
+}
+
+/* Pesan sukses / galat di bawah navbar */
+.flash-wrap {
+  width: 100%;
+  max-width: 1150px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+
+.flash-wrap .alert {
+  margin-bottom: 0;
+}
+
+/* Bilah admin: pencarian + tombol tambah */
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  background-color: #fff7ed;
+  border: 1px solid #f6d7b0;
+  border-radius: 8px;
+}
+
+.admin-cari {
+  display: flex;
+  flex: 1 1 320px;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-cari input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.admin-cari input[type="search"]:focus {
+  border-color: #e67e22;
+}
+
+.btn-cari {
+  background-color: #263238;
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-cari:hover {
+  background-color: #e67e22;
+}
+
+.btn-reset {
+  color: #7c4a12;
+  font-size: 0.88rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-reset:hover {
+  text-decoration: underline;
+}
+
+.btn-tambah {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e67e22;
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.btn-tambah:hover {
+  background-color: #d35400;
+}
+
+/* Tombol Ubah / Hapus pada kartu koleksi dan baris tabel */
+.card-admin {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-ubah,
+.btn-hapus {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px;
+  border: 1px solid;
+  border-radius: 5px;
+  background: #ffffff;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.btn-ubah {
+  color: #263238;
+  border-color: #cbd5e1;
+}
+
+.btn-ubah:hover {
+  border-color: #e67e22;
+  color: #d35400;
+}
+
+.btn-hapus {
+  color: #b3261e;
+  border-color: #f0c5c1;
+}
+
+.btn-hapus:hover {
+  background-color: #fdecea;
+}
+
+.btn-nonaktif,
+.btn-nonaktif:hover {
+  opacity: 0.4;
+  background: #ffffff;
+  cursor: not-allowed;
+}
+
+/* Konfirmasi hapus (memakai modal murni CSS yang sama dengan detail koleksi) */
+.modal-konfirmasi {
+  max-width: 420px;
+}
+
+.form-konfirmasi {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn-batal {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #263238;
+  font-size: 0.88rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-batal:hover {
+  border-color: #e67e22;
+  color: #d35400;
+}
+
+.btn-hapus-ya {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: #b3261e;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-hapus-ya:hover {
+  background-color: #8f1e18;
+}
+
+/* Formulir tambah / ubah (memakai gaya .auth-card, ditambah kolom khusus) */
+.auth-card textarea,
+.auth-card input[type="url"] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.auth-card textarea {
+  min-height: 84px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.auth-card textarea:focus,
+.auth-card input[type="url"]:focus {
+  border-color: #e67e22;
+}
+
+.auth-card input[type="file"] {
+  width: 100%;
+  font-size: 0.88rem;
+}
+
+.auth-card .label-ringan {
+  margin-top: 14px;
+  font-weight: normal;
+  color: #475569;
+}
+
+.petunjuk {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.form-baris {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.form-aksi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.form-aksi .btn-submit {
+  width: auto;
+  margin-top: 0;
+  padding: 12px 28px;
+}
+
+.form-aksi .btn-batal {
+  padding: 11px 20px;
+}
+
+.pratinjau-gambar img,
+.pratinjau-gambar .belum {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background: #e2e8f0;
+  object-fit: cover;
+}
+
+.pratinjau-gambar .belum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Tabel anggota */
+.tabel-bungkus {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.tabel-data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabel-data th {
+  padding: 12px 16px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.85rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabel-data td {
+  padding: 12px 16px;
+  border-top: 1px solid #eef2f6;
+  color: #475569;
+  vertical-align: middle;
+}
+
+.tabel-data td b {
+  color: #1e293b;
+}
+
+.tabel-data .sub {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.lencana {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #e8f8ee;
+  color: #1e7e46;
+  font-size: 0.78rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.lencana-admin {
+  background: #fde8d0;
+  color: #8a4a0f;
+}
+
+.lencana-anda {
+  margin-left: 4px;
+  background: #263238;
+  color: #ffffff;
+}
+
+.aksi-baris {
+  display: flex;
+  gap: 8px;
+}
+
+.aksi-baris .btn-ubah,
+.aksi-baris .btn-hapus {
+  flex: none;
+  padding: 6px 12px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  width: 100%;
+  background-color: #2b3948;
+  color: #ffffff;
+  text-align: center;
+  padding: 16px 20px;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+footer p {
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 992px) {
+  footer p {
+    white-space: normal;
+  }
+
+  .about-container {
+    flex-direction: column;
+  }
+
+  .about-image {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-baris {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .auth-card {
+    padding: 25px 20px;
+  }
+}
